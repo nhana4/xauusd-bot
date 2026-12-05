@@ -28,6 +28,8 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
+      - name: Cài thư viện vẽ ảnh
+        run: pip install -q matplotlib
       - name: Kiểm tra giá
         run: python3 bot.py
         env:

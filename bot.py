@@ -151,7 +151,7 @@ def steps_buy(bars, lo, hi, near, sg=1):
     ph, pl = pivots(bars)
     ic = min(range(start, n), key=lambda i: bars[i]['l'])
     c = bars[ic]['l']
-    r = {'step': 0, 'c': c}
+    r = {'step': 0, 'c': c, 'ic': ic}
     if c > hi + near:
         r['need'] = W['reach']
         return r
@@ -166,6 +166,7 @@ def steps_buy(bars, lo, hi, near, sg=1):
         la = [i for i in ls if i < j and bars[i]['l'] > c]
         if la and any(i < la[-1] and bars[i]['h'] > bars[j]['h'] for i in hs):
             ib = j
+            r['ia'] = la[-1]
             break
     if ib is None:
         r['need'] = 'sóng điều chỉnh đủ a-b-c'
@@ -174,7 +175,7 @@ def steps_buy(bars, lo, hi, near, sg=1):
         r['need'] = f"{W['c']} {f(c)} được xác nhận"
         return r
     b = bars[ib]['h']
-    r.update(step=1, b=b)
+    r.update(step=1, b=b, ib=ib)
     # Bước 2: sóng tiên phong phá b, MACD 5m đã cắt theo chiều lệnh sau c
     brk = next((i for i in range(ic + 1, n) if bars[i]['h'] > b), None)
     if brk is None or not any(m[i] > s[i] for i in range(ic, n)):
@@ -183,12 +184,12 @@ def steps_buy(bars, lo, hi, near, sg=1):
     hl = next((i for i in pl if i > brk and bars[i]['l'] > c), None)
     it = max(range(ic + 1, hl if hl is not None else n), key=lambda i: bars[i]['h'])
     top = bars[it]['h']
-    r.update(step=2, top=top)
+    r.update(step=2, top=top, it=it)
     if hl is None:
         r['need'] = f"hồi tạo {W['hl']} {f(c)} rồi {W['x']} {f(top)}"
         return r
     # Bước 3: c cao hơn, nến xác nhận đóng qua đỉnh tiên phong, MACD 5m theo chiều lệnh
-    r['hl'] = bars[hl]['l']
+    r['hl'], r['ihl'] = bars[hl]['l'], hl
     for i in range(hl + 1, n):
         bb, pv = bars[i], bars[i - 1]
         if bb['c'] <= top:
@@ -196,7 +197,7 @@ def steps_buy(bars, lo, hi, near, sg=1):
         body, rng = bb['c'] - bb['o'], (bb['h'] - bb['l']) or 1e-9
         engulf = pv['c'] < pv['o'] and bb['c'] >= pv['o'] and bb['o'] <= pv['c']
         if body > 0 and (body >= 0.5 * rng or engulf) and m[i] > s[i]:
-            r.update(step=3, entry=bb['c'], sl=c - SL_BUF, at=bb['t'], age=n - 1 - i)
+            r.update(step=3, entry=bb['c'], sl=c - SL_BUF, at=bb['t'], age=n - 1 - i, ient=i)
             return r
     r['need'] = f"{W['xl']} {W['lead']} {f(top)} với nến xác nhận"
     return r
@@ -241,15 +242,43 @@ def remember(st, now, **kw):
 
 
 # ---------- gửi tin ----------
-def send(lines):
+def send(lines, photo=None):
     text = '\n'.join(lines + [FOOT])
     if os.environ.get('DRY_RUN'):
-        print(text)
+        print(text + (f'\n[ảnh: {photo}]' if photo else ''))
         return
-    data = urllib.parse.urlencode({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'text': text,
-                                   'parse_mode': 'HTML'}).encode()
-    url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage"
-    urllib.request.urlopen(url, data, timeout=20).read()
+    api = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}"
+    fields = {'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'parse_mode': 'HTML'}
+    if photo:
+        try:
+            fields['caption'] = text
+            bnd = '----xauusdbot'
+            body = b''
+            for k, v in fields.items():
+                body += f'--{bnd}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+            with open(photo, 'rb') as f:
+                body += (f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="chart.png"\r\n'
+                         'Content-Type: image/png\r\n\r\n').encode() + f.read() + f'\r\n--{bnd}--\r\n'.encode()
+            req = urllib.request.Request(api + '/sendPhoto', body,
+                                         {'Content-Type': f'multipart/form-data; boundary={bnd}'})
+            urllib.request.urlopen(req, timeout=30).read()
+            return
+        except Exception as ex:  # ảnh lỗi thì vẫn gửi chữ
+            print('Gửi ảnh lỗi:', ex)
+            fields.pop('caption', None)
+    fields['text'] = text
+    urllib.request.urlopen(api + '/sendMessage', urllib.parse.urlencode(fields).encode(), timeout=20).read()
+
+
+def make_chart(m5, title, zone=None, r=None, rev=None):
+    """Vẽ ảnh; thiếu matplotlib hoặc lỗi vẽ thì trả None (vẫn gửi chữ)."""
+    try:
+        import chart
+        m, s = macd([b['c'] for b in m5])
+        return chart.draw(m5, m, s, os.path.join(ROOT, 'chart.png'), title, zone=zone, r=r, rev=rev)
+    except Exception as ex:
+        print('Vẽ ảnh lỗi:', ex)
+        return None
 
 
 def fmt(x):
@@ -271,7 +300,8 @@ def test_connection(now):
         return
     send([f'<b>XAUUSD {now:%H:%M} – giá {fmt(m5[-1]["c"])}</b>',
           f'✅ Chạy thử: kết nối Twelve Data + Telegram OK. Nến 5m cuối: {m5[-1]["t"][:16]}.',
-          f'{macd_state(m5, "5m")} · {macd_state(m15, "15m")}'])
+          f'{macd_state(m5, "5m")} · {macd_state(m15, "15m")}'],
+         make_chart(m5, 'XAUUSD 5m · ảnh mẫu (chạy thử)'))
 
 
 def run():
@@ -313,6 +343,7 @@ def run():
     near = float(chk.get('near', 5))
     head = f'<b>XAUUSD {now:%H:%M} – giá {fmt(price)}</b>'
     lines = []
+    pic = {}  # thông tin để vẽ ảnh: vùng chờ, kết quả 3 bước, vùng cuối sóng
 
     # C) lệnh đã báo chạm SL / TP
     op = state.get('open')
@@ -367,6 +398,7 @@ def run():
                     lines.append(f'⚠️ Cuối sóng/đảo chiều: {e(rv["name"])} {fmt(rv["lo"])}–{fmt(rv["hi"])}. '
                                  f'{e(rv["canh_bao"])} {dtxt}.')
                     remember(state, now, type='E', zone=rv['name'], state='⚠️', price=price)
+                    pic['rev'] = rv
                 break
 
         # A) vào / gần vùng chờ: kiểm tra 3 bước
@@ -397,6 +429,9 @@ def run():
                 lines.append(f'🟡 Giá vào vùng chờ {side} – CHƯA vào lệnh: {e(z["name"])} '
                              f'{fmt(z["lo"])}–{fmt(z["hi"])}')
                 lines.append(f'Tín hiệu: {done} / còn chờ {r["need"]} | {macd_state(m5, "5m")}')
+            if r['step'] >= 1:  # sắp có / đã có tín hiệu: gửi kèm ảnh
+                pic.update(zone=z, r=r, title=f"XAUUSD 5m · {z['name']} · "
+                           + ('ĐỦ 3 BƯỚC' if st == '🟢' else f"đã có {r['step']}/3 bước"))
             remember(state, now, type='A', zone=z['name'], state=f"{st}{r['step']}", price=price,
                      entry=r.get('entry'), sl=r.get('sl'))
             break
@@ -405,7 +440,11 @@ def run():
         print('Không có tín hiệu')
         save(state)
         return
-    send([head] + lines[:3])
+    photo = None
+    if pic:
+        title = pic.get('title') or f"XAUUSD 5m · Cuối sóng: {pic['rev']['name']}"
+        photo = make_chart(m5, title, zone=pic.get('zone'), r=pic.get('r'), rev=pic.get('rev'))
+    send([head] + lines[:3], photo)
     save(state)
 
 
