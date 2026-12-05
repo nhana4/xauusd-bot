@@ -261,8 +261,24 @@ def tp_text(tp):
 
 
 # ---------- chương trình chính ----------
+def test_connection(now):
+    """Chạy tay với test=true: lấy giá thật và gửi 1 tin thử để kiểm tra Twelve Data + Telegram."""
+    try:
+        m5 = closed(fetch('5min', 150), 5, now)
+        m15 = closed(fetch('15min', 150), 15, now)
+    except Exception as ex:
+        send([f'<b>XAUUSD {now:%H:%M}</b>', f'⚠️ Chạy thử: Twelve Data lỗi ({html.escape(str(ex))}).'])
+        return
+    send([f'<b>XAUUSD {now:%H:%M} – giá {fmt(m5[-1]["c"])}</b>',
+          f'✅ Chạy thử: kết nối Twelve Data + Telegram OK. Nến 5m cuối: {m5[-1]["t"][:16]}.',
+          f'{macd_state(m5, "5m")} · {macd_state(m15, "15m")}'])
+
+
 def run():
     now = now_vn()
+    if os.environ.get('TEST') == 'true':
+        test_connection(now)
+        return
     if not in_hours(now) and not os.environ.get('FORCE'):
         print('Ngoài giờ kiểm tra')
         return
