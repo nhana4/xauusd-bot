@@ -1,0 +1,40 @@
+name: xauusd-check
+
+on:
+  schedule:
+    # Giờ GitHub là UTC = giờ VN - 7. Bot tự bỏ qua ngoài 06:45–23:00 thứ 2–6 giờ VN.
+    # Kho CÔNG KHAI: mỗi 5 phút (Actions miễn phí cho kho công khai).
+    - cron: '*/5 0-16 * * 1-5'
+    - cron: '45,50,55 23 * * 0-4'
+  workflow_dispatch:        # bấm "Run workflow" để chạy tay
+  repository_dispatch:      # cho dịch vụ hẹn giờ ngoài (cron-job.org) gọi
+    types: [check]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xauusd
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra giá
+        run: python3 bot.py
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Lưu trạng thái chống báo lặp
+        run: |
+          if ! git diff --quiet -- state.json; then
+            git config user.name "xauusd-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -q -m "state: cập nhật cảnh báo"
+            git pull -q --rebase && git push -q
+          fi

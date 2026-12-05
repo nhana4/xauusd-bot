@@ -1,0 +1,45 @@
+{
+ "updated": "04/12/2026 22:27 giờ VN",
+ "count": "W giảm. D: A 4149→3427, B? đang hồi (MACD ngày trên tín hiệu). 4H: B = W 3704 · X 3571 · Y đang chạy. 1H: Y = a 3776 · b 3631 · c: sóng 1 lên 3734.7 (22:27 04/12), đang hồi sóng 2, vùng Buy 3671–3695.",
+ "check": {
+  "near": 5,
+  "zones": [
+   {
+    "name": "Vùng chờ Buy sóng 3 (đáy ii nhỏ)",
+    "side": "BUY",
+    "lo": 3693,
+    "hi": 3700,
+    "sl": "dưới đáy c của sóng 2 vài giá",
+    "tp": [3734, 3776],
+    "dieu_kien": "CHƯA vào lệnh khi giá chạm vùng. Đủ 3 bước mới vào: (1) sóng 2 đủ a-b-c và dừng trong vùng; (2) trên 5m/1m có nhịp tăng 5 sóng nhỏ (sóng tiên phong) phá đỉnh b của sóng 2; (3) giá hồi tạo đáy cao hơn đáy c → Buy khi giá vượt lại đỉnh nhịp tiên phong, có nến xác nhận. SL dưới đáy c vài giá."
+   },
+   {
+    "name": "Vùng chờ Buy sâu (Fib 0.5–0.618)",
+    "side": "BUY",
+    "lo": 3671,
+    "hi": 3683,
+    "sl": "dưới đáy c của sóng 2 vài giá",
+    "tp": [3710, 3734],
+    "dieu_kien": "Chỉ khi thủng 3693. CHƯA vào lệnh khi giá chạm vùng. Đủ 3 bước mới vào."
+   },
+   {
+    "name": "Vùng chờ Sell cuối sóng B",
+    "side": "SELL",
+    "lo": 3836,
+    "hi": 3873,
+    "sl": "trên đỉnh sóng 5 vài giá",
+    "tp": [3776, 3700, 3571],
+    "dieu_kien": "CHƯA vào lệnh khi giá chạm vùng. Đủ 3 bước: (1) sóng tăng đủ 5 sóng (hoặc chéo kết thúc) trong vùng, MACD H4 phân kỳ; (2) trên 5m/15m có nhịp giảm 5 sóng phá đáy sóng 4 của nhịp tăng cuối; (3) giá hồi tạo đỉnh thấp hơn → Sell khi thủng lại đáy nhịp giảm đó, có nến xác nhận."
+   }
+  ],
+  "invalid": [
+   {"level": 3631, "dir": "below", "y_nghia": "Thủng gốc sóng 1: sóng B xong sớm, chuyển Sell khi hồi 3660–3670, TP 3571/3427"},
+   {"level": 3923, "dir": "above_daily_close", "y_nghia": "Nến ngày đóng trên 3901–3923: có thể là sóng 1 tăng mới, bỏ Sell"}
+  ],
+  "reversal": [
+   {"name": "Đỉnh a của Y", "lo": 3770, "hi": 3780, "canh_bao": "Cuối sóng nhỏ: chốt bớt lệnh Buy, không mở Buy mới đuổi theo; xem phân kỳ MACD 5m/15m."},
+   {"name": "Cuối sóng B (đảo chiều lớn)", "lo": 3836, "hi": 3873, "canh_bao": "Điểm cuối sóng khung ngày: chốt hết Buy, không Buy mới; chuẩn bị Sell khi có tín hiệu đảo chiều."},
+   {"name": "Gốc sóng 1 của c", "lo": 3628, "hi": 3636, "canh_bao": "Thủng vùng này thì sóng c tăng bị phá: không giữ Buy, chuyển sang canh Sell."}
+  ]
+ }
+}
