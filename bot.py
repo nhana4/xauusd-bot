@@ -209,6 +209,44 @@ def steps_buy(bars, lo, hi, near, sg=1):
     return r
 
 
+# ---------- vùng sóng C ----------
+C_TP = (0.618, 1.0)   # TP1 và TP cuối của sóng C = cuối B + hệ số × độ dài A (C = A)
+
+
+def c_info(z):
+    """Vùng "wave": "C": trả (gốc A, độ dài A); không phải hoặc thiếu/sai chiều thì None.
+    Sóng A cùng chiều sóng C: Buy C thì A tăng (gốc < cuối), Sell C thì A giảm."""
+    if str(z.get('wave', '')).upper() != 'C':
+        return None
+    try:
+        a_s, a_e = float(z['a_start']), float(z['a_end'])
+    except (KeyError, TypeError, ValueError):
+        return None
+    sg = 1 if z['side'].upper() == 'BUY' else -1
+    if (a_e - a_s) * sg <= 0:
+        return None
+    return a_s, abs(a_e - a_s)
+
+
+def c_dead(z, m15, since):
+    """Từ lúc có plan, nến 15m đã đóng qua gốc sóng A (sóng B vượt gốc A) thì bỏ vùng."""
+    ci = c_info(z)
+    if not ci:
+        return False
+    sg = 1 if z['side'].upper() == 'BUY' else -1
+    return any((b['c'] - ci[0]) * sg < 0 for b in m15 if bar_time(b) >= since)
+
+
+def c_tps(z, r):
+    """TP cho tín hiệu vùng sóng C: TP của plan + đích 0.618A, 1.0A tính từ cuối B (= r['c']),
+    chỉ giữ mức phía trước điểm vào, gần trước xa sau."""
+    a_s, a_len = c_info(z)
+    sg = 1 if z['side'].upper() == 'BUY' else -1
+    tps = list(z.get('tp', [])) + [r['c'] + sg * k * a_len for k in C_TP]
+    tps = {round(x, 1) for x in tps if (x - r['entry']) * sg > 0}
+    return sorted(tps, key=lambda x: (x - r['entry']) * sg)
+
+
 def steps(bars, zone, near):
     if zone['side'].upper() == 'BUY':
         return steps_buy(bars, zone['lo'], zone['hi'], near)
@@ -326,7 +364,8 @@ def run():
 
     # Kế hoạch cũ: không kiểm tra theo vùng cũ, nhắc 1 lần mỗi 12 giờ
     try:
-        age_h = (now - parse_vn(plan['updated'])).total_seconds() / 3600
+        plan_t = parse_vn(plan['updated'])
+        age_h = (now - plan_t).total_seconds() / 3600
     except (KeyError, ValueError):
         age_h = 999
     if age_h > PLAN_MAX_AGE_H:
@@ -411,6 +450,14 @@ def run():
         recent = m5[-LOOK:]
         lo_rec, hi_rec = min(b['l'] for b in recent), max(b['h'] for b in recent)
         for z in chk.get('zones', []):
+            ci = c_info(z)
+            if ci and c_dead(z, m15, plan_t):
+                if not repeated(state, 'B', z['name'], '❌', price, now, hours=12):
+                    buy = z['side'].upper() == 'BUY'
+                    lines.append(f'❌ Vùng sóng C {e(z["name"])}: nến 15m đóng {"dưới" if buy else "trên"} '
+                                 f'gốc sóng A {fmt(ci[0])}. Sóng B chưa xong hoặc đếm sai, bỏ vùng này.')
+                    remember(state, now, type='B', zone=z['name'], state='❌', price=price)
+                continue
             # vùng đang "sống": giá hiện tại gần vùng, hoặc trong 4 giờ qua giá đã chạm vùng
             touched = (lo_rec <= z['hi'] + near) if z['side'].upper() == 'BUY' else (hi_rec >= z['lo'] - near)
             if not (z['lo'] - near <= price <= z['hi'] + near) and not touched:
@@ -424,12 +471,15 @@ def run():
                 r['need'] = 'tín hiệu đã chạy qua hơn 30 phút, không đuổi theo'
             if repeated(state, 'A', z['name'], f"{st}{r['step']}", price, now):
                 break
-            side = 'Buy' if z['side'].upper() == 'BUY' else 'Sell'
+            side = ('Buy' if z['side'].upper() == 'BUY' else 'Sell') + (' sóng C' if ci else '')
             if st == '🟢':
+                tps = c_tps(z, r) if ci else z.get('tp', [])
                 lines.append(f'🟢 Tín hiệu {side}: {e(z["name"])} {fmt(z["lo"])}–{fmt(z["hi"])}')
-                lines.append(f'Đủ 3 bước | Vào {fmt(r["entry"])} SL {fmt(r["sl"])} TP {tp_text(z.get("tp"))}')
+                lines.append(f'Đủ 3 bước | Vào {fmt(r["entry"])} SL {fmt(r["sl"])} TP {tp_text(tps)}'
+                             + (f' (C = A: {fmt(r["c"] + (1 if z["side"].upper() == "BUY" else -1) * ci[1])})'
+                                if ci else ''))
                 state['open'] = {'side': z['side'].upper(), 'zone': z['name'], 'entry': r['entry'],
-                                 'sl': r['sl'], 'tp': z.get('tp', []), 'iso': now.isoformat()}
+                                 'sl': r['sl'], 'tp': tps, 'iso': now.isoformat()}
             else:
                 done = {0: 'chưa có bước nào', 1: 'bước 1 đã có', 2: 'bước 1–2 đã có'}[r['step']]
                 lines.append(f'🟡 Giá vào vùng chờ {side} – CHƯA vào lệnh: {e(z["name"])} '

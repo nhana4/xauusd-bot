@@ -53,6 +53,20 @@ Bot không đặt lệnh và không truy cập tài khoản giao dịch nào.
 - **Chống báo lặp:** cùng loại báo, cùng vùng, cùng trạng thái trong 2 giờ thì không báo lại.
 - **Kế hoạch cũ:** nếu `plan.json` cũ hơn 26 giờ, bot dừng kiểm tra vùng và nhắc một lần.
 
+### Vùng sóng C
+
+Vùng chờ đặt ở **cuối sóng B** để đánh sóng C cùng chiều khung lớn. Thêm vào vùng trong `check.zones`:
+
+```json
+{"name": "Sell sóng C sau đỉnh B", "side": "SELL", "lo": 3836, "hi": 3873,
+ "tp": [3776, 3700], "wave": "C", "a_start": 4149, "a_end": 3427}
+```
+
+- `a_start` / `a_end`: điểm đầu và điểm cuối sóng A. A phải cùng chiều lệnh (Sell C: A giảm, Buy C: A tăng). Thiếu hoặc sai chiều thì vùng được coi như vùng thường.
+- 3 bước giữ nguyên: a-b-c mà bot thấy trong vùng chính là sóng B, điểm c là cuối sóng B.
+- TP thêm đích **0.618 × A** và **C = A** (1.0 × A) tính từ cuối B. EA vẫn giới hạn bằng trần ATR và vùng cuối sóng.
+- Từ lúc có plan, nến 15m đóng qua gốc sóng A (`a_start`) thì bỏ vùng đó: sóng B chưa xong hoặc đếm sai.
+
 Giới hạn: máy chỉ kiểm tra được cấu trúc a-b-c và nhịp phá b bằng đỉnh/đáy swing. Nó không đếm chính xác 5 sóng nhỏ bên trong sóng tiên phong. Hãy nhìn lại biểu đồ trước khi vào lệnh.
 
 ## Chạy thử trên máy
