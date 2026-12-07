@@ -47,7 +47,13 @@ def in_hours(t):
 
 
 def parse_vn(s):
-    return datetime.strptime(s[:16], '%d/%m/%Y %H:%M').replace(tzinfo=VN)
+    """Nhận cả "07/12/2026 08:35 ..." và "2026-12-07 08:35"."""
+    for fmt_ in ('%d/%m/%Y %H:%M', '%Y-%m-%d %H:%M'):
+        try:
+            return datetime.strptime(s.strip()[:16], fmt_).replace(tzinfo=VN)
+        except ValueError:
+            pass
+    raise ValueError(f'updated không đúng định dạng: {s!r}')
 
 
 def bar_time(b):
