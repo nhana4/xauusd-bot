@@ -28,6 +28,7 @@ SL_BUF = 3.0          # SL cách đáy c / đỉnh c bao nhiêu giá
 REPEAT_HOURS = 2      # chống báo lặp: cùng loại + vùng + trạng thái (cả số bước) trong 2 giờ thì không báo lại
 PLAN_MAX_AGE_H = 26   # kế hoạch cũ hơn thế thì không kiểm tra, báo nhắc 1 lần
 LOOK = 48             # số nến 5m gần nhất để tìm sóng điều chỉnh (4 giờ)
+PLAN_SEND_AT = (7, 50)  # gửi tin kế hoạch trong ngày từ giờ này (VN); plan về muộn hơn thì gửi khi plan về
 FOOT = 'Phân tích tham khảo, không phải khuyến nghị đầu tư.'
 
 
@@ -333,6 +334,51 @@ def tp_text(tp):
     return ' / '.join(fmt(x) for x in tp) if tp else 'theo kế hoạch'
 
 
+def strip_tags(s):
+    out, inside = [], False
+    for ch in s:
+        if ch == '<':
+            inside = True
+        elif ch == '>' and inside:
+            inside = False
+        elif not inside:
+            out.append(ch)
+    return ''.join(out)
+
+
+def plan_lines(plan, t):
+    """Tin kế hoạch trong ngày: tóm tắt, vùng chờ, vùng cuối sóng, mức vô hiệu."""
+    e = html.escape
+    chk = plan.get('check') or {}
+    lines = [f'📋 <b>Kế hoạch XAUUSD {t:%d/%m}</b> (phân tích lúc {t:%H:%M})']
+    if plan.get('sum'):
+        lines.append(e(strip_tags(plan['sum'])))
+    for z in chk.get('zones', []):
+        buy = z['side'].upper() == 'BUY'
+        tag = ' · sóng C' if c_info(z) else ''
+        lines.append(f'{"🟢" if buy else "🔴"} {e(z["name"])}: {"BUY" if buy else "SELL"} '
+                     f'{fmt(z["lo"])}–{fmt(z["hi"])}{tag} | TP {tp_text(z.get("tp"))}')
+    for rv in chk.get('reversal', []):
+        lines.append(f'⚠️ Cuối sóng: {e(rv["name"])} {fmt(rv["lo"])}–{fmt(rv["hi"])}')
+    for iv in chk.get('invalid', []):
+        lines.append(f'❌ Vô hiệu: {e(iv.get("y_nghia") or fmt(iv["level"]))}')
+    lines.append('Bot chỉ vào lệnh khi đủ 3 bước trong vùng chờ.')
+    return lines
+
+
+def send_plan(plan, plan_t, state, now):
+    """Gửi tin kế hoạch 1 lần cho mỗi bản plan, từ PLAN_SEND_AT trở đi."""
+    if (now.hour, now.minute) < PLAN_SEND_AT or state.get('plan_sent') == plan.get('updated'):
+        return
+    try:
+        send(plan_lines(plan, plan_t))
+    except Exception as ex:  # lỗi Telegram: lần chạy sau thử lại
+        print('Gửi kế hoạch lỗi:', ex)
+        return
+    state['plan_sent'] = plan.get('updated')
+    save(state)
+
+
 # ---------- chương trình chính ----------
 def test_connection(now):
     """Chạy tay với test=true: lấy giá thật và gửi 1 tin thử để kiểm tra Twelve Data + Telegram."""
@@ -377,6 +423,8 @@ def run():
             save(state)
         print('Kế hoạch cũ, không kiểm tra')
         return
+
+    send_plan(plan, plan_t, state, now)
 
     try:
         m5 = closed(fetch('5min', 150), 5, now)
