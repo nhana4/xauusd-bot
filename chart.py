@@ -121,3 +121,85 @@ def draw(bars, m, s, path, title, zone=None, r=None, rev=None):
     fig.savefig(path, bbox_inches='tight', facecolor='white')
     plt.close(fig)
     return path
+
+
+PLAN_SHOW = 120  # số nến 15m trong ảnh kế hoạch (30 giờ)
+
+
+def draw_plan(bars, path, title, zones, revs, invalids):
+    """Ảnh kế hoạch trong ngày trên nến 15m: vùng chờ (xanh Buy / đỏ Sell),
+    vùng cuối sóng (vàng), mức vô hiệu (đường đỏ đứt). Mức quá xa giá ghi ở góc ảnh."""
+    B = bars[-PLAN_SHOW:]
+    fig, ax = plt.subplots(figsize=(9, 5.4), dpi=110)
+    ax.set_facecolor('white')
+    ax.grid(color='#eceff3', lw=0.6)
+    for sp in ax.spines.values():
+        sp.set_color('#d5dae1')
+    ax.tick_params(colors=MUTED, labelsize=8)
+    for i, b in enumerate(B):
+        col = UP if b['c'] >= b['o'] else DOWN
+        ax.vlines(i, b['l'], b['h'], color=col, lw=0.8)
+        ax.add_patch(plt.Rectangle((i - 0.32, min(b['o'], b['c'])), 0.64,
+                                   max(abs(b['c'] - b['o']), 0.05), color=col))
+    lo = min(b['l'] for b in B)
+    hi = max(b['h'] for b in B)
+    rng = hi - lo
+    near_lo, near_hi = lo - rng * 0.6, hi + rng * 0.6  # mức trong khoảng này thì kéo khung để vẽ
+    ys = [lo - rng * 0.05, hi + rng * 0.05]
+    for z in list(zones) + list(revs):
+        if z['hi'] > near_lo and z['lo'] < near_hi:
+            ys += [max(z['lo'], near_lo), min(z['hi'], near_hi)]
+    for iv in invalids:
+        if near_lo < iv['level'] < near_hi:
+            ys.append(iv['level'])
+    y0, y1 = min(ys), max(ys)
+    pad = (y1 - y0) * 0.04
+    y0, y1 = y0 - pad, y1 + pad
+    ax.set_ylim(y0, y1)
+    off, used = [], []
+
+    def label_y(p):
+        yt = p
+        while any(abs(yt - u) < (y1 - y0) * 0.04 for u in used):  # tránh chữ chồng nhau
+            yt -= (y1 - y0) * 0.045
+        used.append(yt)
+        return yt
+
+    def band(z, col, text, hatch=None):
+        if z['hi'] < y0 or z['lo'] > y1:
+            off.append(f"{text} {z['lo']:g}–{z['hi']:g}")
+            return
+        ax.axhspan(z['lo'], z['hi'], color=col, alpha=0.14, lw=0, hatch=hatch)
+        ax.text(1, label_y(min(z['hi'], y1 - pad)), f" {text} {z['lo']:g}–{z['hi']:g}", color=col,
+                fontsize=8, va='top', fontweight='bold',
+                bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='none', alpha=0.8))
+
+    for z in revs:
+        band(z, REVZ, 'Cuối sóng')
+    for z in zones:
+        buy = z['side'].upper() == 'BUY'
+        band(z, BUYZ if buy else SELLZ, ('Chờ BUY' if buy else 'Chờ SELL') + (' sóng C' if z.get('_c') else ''))
+    for iv in invalids:
+        p = iv['level']
+        if not (y0 < p < y1):
+            off.append(f'Vô hiệu {p:g}')
+            continue
+        ax.axhline(p, color=DOWN, lw=1, ls='--')
+        ax.text(len(B) - 1, label_y(p), f'Vô hiệu {p:g}', color=DOWN, fontsize=8, va='center', ha='right',
+                fontweight='bold', bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='none', alpha=0.85))
+    px = B[-1]['c']
+    ax.axhline(px, color=INK, lw=0.8, ls=(0, (1, 2)))
+    ax.text(len(B) + 0.5, px, f' {px:.1f}', color=INK, fontsize=8, va='center', fontweight='bold')
+    if off:
+        ax.text(0.99, 0.985, 'Ngoài khung: ' + ' · '.join(off), transform=ax.transAxes,
+                ha='right', va='top', fontsize=8, color=MUTED,
+                bbox=dict(boxstyle='round,pad=0.2', fc='white', ec='none', alpha=0.85))
+    ax.set_xlim(-1, len(B) + 6)
+    ax.yaxis.tick_right()
+    ticks = [i for i in range(len(B)) if B[i]['t'][11:16] in ('00:00', '06:00', '12:00', '18:00')]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([B[i]['t'][8:10] + '/' + B[i]['t'][5:7] + ' ' + B[i]['t'][11:16] for i in ticks])
+    ax.set_title(title, loc='left', fontsize=11, color=INK, fontweight='bold')
+    fig.savefig(path, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
+    return path

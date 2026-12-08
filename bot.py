@@ -288,15 +288,22 @@ def remember(st, now, **kw):
 
 # ---------- gửi tin ----------
 def send(lines, photo=None):
+    """Gửi tin; có ảnh thì chữ làm chú thích. Chữ dài hơn giới hạn chú thích của Telegram (1024)
+    thì ảnh mang dòng đầu, toàn bộ chữ gửi tiếp thành tin riêng."""
     text = '\n'.join(lines + [FOOT])
+    caption = text if len(text) <= 1000 else lines[0]
     if os.environ.get('DRY_RUN'):
-        print(text + (f'\n[ảnh: {photo}]' if photo else ''))
+        if photo and caption != text:
+            print(f'[ảnh: {photo}] {caption}')
+            print(text)
+        else:
+            print(text + (f'\n[ảnh: {photo}]' if photo else ''))
         return
     api = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}"
     fields = {'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'parse_mode': 'HTML'}
     if photo:
         try:
-            fields['caption'] = text
+            fields['caption'] = caption
             bnd = '----xauusdbot'
             body = b''
             for k, v in fields.items():
@@ -307,7 +314,9 @@ def send(lines, photo=None):
             req = urllib.request.Request(api + '/sendPhoto', body,
                                          {'Content-Type': f'multipart/form-data; boundary={bnd}'})
             urllib.request.urlopen(req, timeout=30).read()
-            return
+            if caption == text:
+                return
+            fields.pop('caption', None)
         except Exception as ex:  # ảnh lỗi thì vẫn gửi chữ
             print('Gửi ảnh lỗi:', ex)
             fields.pop('caption', None)
@@ -368,8 +377,24 @@ def plan_lines(plan, t, changed=False):
     return lines
 
 
-def send_plan(plan, plan_t, state, now):
-    """Gửi tin kế hoạch 1 lần cho mỗi bản plan, từ PLAN_SEND_AT trở đi."""
+def plan_chart(plan, plan_t, m15):
+    """Ảnh kế hoạch trên nến 15m; lỗi hoặc thiếu matplotlib thì None (vẫn gửi chữ)."""
+    if not m15:
+        return None
+    try:
+        import chart
+        chk = plan.get('check') or {}
+        zones = [dict(z, _c=bool(c_info(z))) for z in chk.get('zones', [])]
+        return chart.draw_plan(m15, os.path.join(ROOT, 'plan.png'),
+                               f'XAUUSD 15m · Kế hoạch {plan_t:%d/%m} (phân tích {plan_t:%H:%M})',
+                               zones, chk.get('reversal', []), chk.get('invalid', []))
+    except Exception as ex:
+        print('Vẽ ảnh kế hoạch lỗi:', ex)
+        return None
+
+
+def send_plan(plan, plan_t, state, now, m15=None):
+    """Gửi tin kế hoạch (kèm ảnh 15m) 1 lần cho mỗi bản plan, từ PLAN_SEND_AT trở đi."""
     if (now.hour, now.minute) < PLAN_SEND_AT or state.get('plan_sent') == plan.get('updated'):
         return
     prev = state.get('plan_sent')
@@ -378,7 +403,7 @@ def send_plan(plan, plan_t, state, now):
     except ValueError:
         changed = False
     try:
-        send(plan_lines(plan, plan_t, changed))
+        send(plan_lines(plan, plan_t, changed), plan_chart(plan, plan_t, m15))
     except Exception as ex:  # lỗi Telegram: lần chạy sau thử lại
         print('Gửi kế hoạch lỗi:', ex)
         return
@@ -431,14 +456,14 @@ def run():
         print('Kế hoạch cũ, không kiểm tra')
         return
 
-    send_plan(plan, plan_t, state, now)
-
     try:
         m5 = closed(fetch('5min', 150), 5, now)
         m15 = closed(fetch('15min', 150), 15, now)
-    except Exception as ex:  # lỗi API: không gửi gì, không bịa số
+    except Exception as ex:  # lỗi API: không bịa số; tin kế hoạch vẫn gửi, không kèm ảnh
         print('Lỗi dữ liệu:', ex)
+        send_plan(plan, plan_t, state, now)
         return
+    send_plan(plan, plan_t, state, now, m15)
     price = m5[-1]['c']
     near = float(chk.get('near', 5))
     head = f'<b>XAUUSD {now:%H:%M} – giá {fmt(price)}</b>'
