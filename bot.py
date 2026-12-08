@@ -377,24 +377,24 @@ def plan_lines(plan, t, changed=False):
     return lines
 
 
-def plan_chart(plan, plan_t, m15):
-    """Ảnh kế hoạch trên nến 15m; lỗi hoặc thiếu matplotlib thì None (vẫn gửi chữ)."""
-    if not m15:
+def plan_chart(plan, plan_t, bars):
+    """Ảnh kế hoạch trên nến 5m; lỗi hoặc thiếu matplotlib thì None (vẫn gửi chữ)."""
+    if not bars:
         return None
     try:
         import chart
         chk = plan.get('check') or {}
         zones = [dict(z, _c=bool(c_info(z))) for z in chk.get('zones', [])]
-        return chart.draw_plan(m15, os.path.join(ROOT, 'plan.png'),
-                               f'XAUUSD 15m · Kế hoạch {plan_t:%d/%m} (phân tích {plan_t:%H:%M})',
+        return chart.draw_plan(bars, os.path.join(ROOT, 'plan.png'),
+                               f'XAUUSD 5m · Kế hoạch {plan_t:%d/%m} (phân tích {plan_t:%H:%M})',
                                zones, chk.get('reversal', []), chk.get('invalid', []))
     except Exception as ex:
         print('Vẽ ảnh kế hoạch lỗi:', ex)
         return None
 
 
-def send_plan(plan, plan_t, state, now, m15=None):
-    """Gửi tin kế hoạch (kèm ảnh 15m) 1 lần cho mỗi bản plan, từ PLAN_SEND_AT trở đi."""
+def send_plan(plan, plan_t, state, now, m5=None):
+    """Gửi tin kế hoạch (kèm ảnh 5m) 1 lần cho mỗi bản plan, từ PLAN_SEND_AT trở đi."""
     if (now.hour, now.minute) < PLAN_SEND_AT or state.get('plan_sent') == plan.get('updated'):
         return
     prev = state.get('plan_sent')
@@ -403,7 +403,7 @@ def send_plan(plan, plan_t, state, now, m15=None):
     except ValueError:
         changed = False
     try:
-        send(plan_lines(plan, plan_t, changed), plan_chart(plan, plan_t, m15))
+        send(plan_lines(plan, plan_t, changed), plan_chart(plan, plan_t, m5))
     except Exception as ex:  # lỗi Telegram: lần chạy sau thử lại
         print('Gửi kế hoạch lỗi:', ex)
         return
@@ -463,7 +463,7 @@ def run():
         print('Lỗi dữ liệu:', ex)
         send_plan(plan, plan_t, state, now)
         return
-    send_plan(plan, plan_t, state, now, m15)
+    send_plan(plan, plan_t, state, now, m5)
     price = m5[-1]['c']
     near = float(chk.get('near', 5))
     head = f'<b>XAUUSD {now:%H:%M} – giá {fmt(price)}</b>'
