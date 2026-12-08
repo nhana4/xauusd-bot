@@ -561,7 +561,8 @@ def run():
                 state['open'] = {'side': z['side'].upper(), 'zone': z['name'], 'entry': r['entry'],
                                  'sl': r['sl'], 'tp': tps, 'iso': now.isoformat()}
             else:
-                done = {0: 'chưa có bước nào', 1: 'bước 1 đã có', 2: 'bước 1–2 đã có'}[r['step']]
+                done = {0: 'chưa có bước nào', 1: 'bước 1 đã có', 2: 'bước 1–2 đã có',
+                        3: 'đủ 3 bước'}[r['step']]  # 3: tín hiệu đã cũ, hạ xuống 🟡
                 lines.append(f'🟡 Giá vào vùng chờ {side} – CHƯA vào lệnh: {e(z["name"])} '
                              f'{fmt(z["lo"])}–{fmt(z["hi"])}')
                 lines.append(f'Tín hiệu: {done} / còn chờ {r["need"]} | {macd_state(m5, "5m")}')
