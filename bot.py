@@ -28,7 +28,7 @@ SL_BUF = 3.0          # SL cách đáy c / đỉnh c bao nhiêu giá
 REPEAT_HOURS = 2      # chống báo lặp: cùng loại + vùng + trạng thái (cả số bước) trong 2 giờ thì không báo lại
 PLAN_MAX_AGE_H = 26   # kế hoạch cũ hơn thế thì không kiểm tra, báo nhắc 1 lần
 LOOK = 48             # số nến 5m gần nhất để tìm sóng điều chỉnh (4 giờ)
-PLAN_SEND_AT = (7, 50)  # gửi tin kế hoạch trong ngày từ giờ này (VN); plan về muộn hơn thì gửi khi plan về
+PLAN_SEND_AT = (7, 0)   # gửi tin kế hoạch trong ngày từ giờ này (VN); plan về muộn hơn hoặc đổi trong ngày thì gửi khi plan về
 FOOT = 'Phân tích tham khảo, không phải khuyến nghị đầu tư.'
 
 
@@ -346,11 +346,13 @@ def strip_tags(s):
     return ''.join(out)
 
 
-def plan_lines(plan, t):
-    """Tin kế hoạch trong ngày: tóm tắt, vùng chờ, vùng cuối sóng, mức vô hiệu."""
+def plan_lines(plan, t, changed=False):
+    """Tin kế hoạch trong ngày: tóm tắt, vùng chờ, vùng cuối sóng, mức vô hiệu.
+    changed=True: kế hoạch được lập lại trong ngày (đã gửi bản khác hôm nay)."""
     e = html.escape
     chk = plan.get('check') or {}
-    lines = [f'📋 <b>Kế hoạch XAUUSD {t:%d/%m}</b> (phân tích lúc {t:%H:%M})']
+    head = '🔄 <b>Kế hoạch XAUUSD ĐÃ THAY ĐỔI' if changed else '📋 <b>Kế hoạch XAUUSD'
+    lines = [f'{head} {t:%d/%m}</b> (phân tích lúc {t:%H:%M})']
     if plan.get('sum'):
         lines.append(e(strip_tags(plan['sum'])))
     for z in chk.get('zones', []):
@@ -370,8 +372,13 @@ def send_plan(plan, plan_t, state, now):
     """Gửi tin kế hoạch 1 lần cho mỗi bản plan, từ PLAN_SEND_AT trở đi."""
     if (now.hour, now.minute) < PLAN_SEND_AT or state.get('plan_sent') == plan.get('updated'):
         return
+    prev = state.get('plan_sent')
     try:
-        send(plan_lines(plan, plan_t))
+        changed = bool(prev) and parse_vn(prev).date() == plan_t.date()
+    except ValueError:
+        changed = False
+    try:
+        send(plan_lines(plan, plan_t, changed))
     except Exception as ex:  # lỗi Telegram: lần chạy sau thử lại
         print('Gửi kế hoạch lỗi:', ex)
         return
