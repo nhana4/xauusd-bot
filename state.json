@@ -1,24 +1,6 @@
 {
  "history": [
   {
-   "type": "C",
-   "zone": "Vùng chờ Buy sóng 5 (ngược khung tuần)",
-   "state": "",
-   "price": 3777.62857,
-   "iso": "2026-12-08T21:25:43.249483+07:00",
-   "time": "21:25 08/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Buy sóng 5 (ngược khung tuần)",
-   "state": "🟡0",
-   "price": 3777.62857,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-08T21:25:43.249483+07:00",
-   "time": "21:25 08/12"
-  },
-  {
    "type": "A",
    "zone": "Vùng chờ Sell 5m sóng c (cùng chiều H4)",
    "state": "🟡3",
@@ -237,17 +219,23 @@
    "sl": null,
    "iso": "2026-12-09T21:15:32.868965+07:00",
    "time": "21:15 09/12"
+  },
+  {
+   "type": "B",
+   "zone": "3798.8",
+   "state": "❌",
+   "price": 3815.89076,
+   "iso": "2026-12-09T22:15:29.000320+07:00",
+   "time": "22:15 09/12"
   }
  ],
  "last_alert": {
-  "type": "A",
-  "zone": "Vùng chờ Sell 5m sóng c (cùng chiều H4)",
-  "state": "🟡2",
-  "price": 3782.30741,
-  "entry": null,
-  "sl": null,
-  "iso": "2026-12-09T21:15:32.868965+07:00",
-  "time": "21:15 09/12"
+  "type": "B",
+  "zone": "3798.8",
+  "state": "❌",
+  "price": 3815.89076,
+  "iso": "2026-12-09T22:15:29.000320+07:00",
+  "time": "22:15 09/12"
  },
  "plan_sent": "2026-12-09 06:35",
  "open": null
