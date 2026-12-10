@@ -261,17 +261,27 @@
    "sl": null,
    "iso": "2026-12-10T08:45:29.350519+07:00",
    "time": "08:45 10/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell lớn cuối sóng B",
+   "state": "🟡3",
+   "price": 3760.19154,
+   "entry": 3800.207,
+   "sl": 3845.16391,
+   "iso": "2026-12-10T08:50:31.701977+07:00",
+   "time": "08:50 10/12"
   }
  ],
  "last_alert": {
   "type": "A",
-  "zone": "Vùng chờ Sell sóng C (sau khi thủng 3734.7)",
-  "state": "🟡0",
-  "price": 3764.09484,
-  "entry": null,
-  "sl": null,
-  "iso": "2026-12-10T08:45:29.350519+07:00",
-  "time": "08:45 10/12"
+  "zone": "Vùng chờ Sell lớn cuối sóng B",
+  "state": "🟡3",
+  "price": 3760.19154,
+  "entry": 3800.207,
+  "sl": 3845.16391,
+  "iso": "2026-12-10T08:50:31.701977+07:00",
+  "time": "08:50 10/12"
  },
  "plan_sent": "2026-12-09 21:55",
  "open": null
