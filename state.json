@@ -1,42 +1,6 @@
 {
  "history": [
   {
-   "type": "E",
-   "zone": "Đỉnh 3823.6 / c = a 3836",
-   "state": "⚠️",
-   "price": 3836.40241,
-   "iso": "2026-12-10T06:50:32.613508+07:00",
-   "time": "06:50 10/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Buy cuối sóng 4 (ngược H4)",
-   "state": "🟡2",
-   "price": 3836.40241,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-10T06:50:32.613508+07:00",
-   "time": "06:50 10/12"
-  },
-  {
-   "type": "E",
-   "zone": "Cuối sóng B (đảo chiều lớn)",
-   "state": "⚠️",
-   "price": 3830.11887,
-   "iso": "2026-12-10T06:55:21.673122+07:00",
-   "time": "06:55 10/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Sell lớn cuối sóng B",
-   "state": "🟡1",
-   "price": 3830.11887,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-10T06:55:21.673122+07:00",
-   "time": "06:55 10/12"
-  },
-  {
    "type": "A",
    "zone": "Vùng chờ Buy sóng 5 (sau khi vượt 3799)",
    "state": "🟡0",
@@ -113,16 +77,36 @@
    "price": 0,
    "iso": "2026-12-11T06:45:28.649451+07:00",
    "time": "06:45 11/12"
+  },
+  {
+   "type": "E",
+   "zone": "Cuối sóng (1) của C",
+   "state": "⚠️",
+   "price": 3664.93801,
+   "iso": "2026-12-11T07:00:45.952783+07:00",
+   "time": "07:00 11/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+   "state": "🟡0",
+   "price": 3664.93801,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-11T07:00:45.952783+07:00",
+   "time": "07:00 11/12"
   }
  ],
  "last_alert": {
-  "type": "P",
-  "zone": "plan",
-  "state": "",
-  "price": 0,
-  "iso": "2026-12-11T06:45:28.649451+07:00",
-  "time": "06:45 11/12"
+  "type": "A",
+  "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+  "state": "🟡0",
+  "price": 3664.93801,
+  "entry": null,
+  "sl": null,
+  "iso": "2026-12-11T07:00:45.952783+07:00",
+  "time": "07:00 11/12"
  },
- "plan_sent": "2026-12-09 21:55",
+ "plan_sent": "2026-12-11 06:30",
  "open": null
 }
