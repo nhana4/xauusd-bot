@@ -113,17 +113,27 @@
    "sl": null,
    "iso": "2026-12-11T09:10:29.233299+07:00",
    "time": "09:10 11/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+   "state": "🟡1",
+   "price": 3648.12844,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-11T09:50:27.410632+07:00",
+   "time": "09:50 11/12"
   }
  ],
  "last_alert": {
   "type": "A",
   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
-  "state": "🟡0",
-  "price": 3650.37623,
+  "state": "🟡1",
+  "price": 3648.12844,
   "entry": null,
   "sl": null,
-  "iso": "2026-12-11T09:10:29.233299+07:00",
-  "time": "09:10 11/12"
+  "iso": "2026-12-11T09:50:27.410632+07:00",
+  "time": "09:50 11/12"
  },
  "plan_sent": "2026-12-11 06:30",
  "open": null
