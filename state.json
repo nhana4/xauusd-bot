@@ -2,16 +2,6 @@
  "history": [
   {
    "type": "A",
-   "zone": "Vùng chờ Buy sóng 5 (sau khi vượt 3799)",
-   "state": "🟡0",
-   "price": 3789.9637,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-10T19:30:38.026850+07:00",
-   "time": "19:30 10/12"
-  },
-  {
-   "type": "A",
    "zone": "Vùng chờ Sell sóng C (sau khi thủng 3734.7)",
    "state": "🟡0",
    "price": 3748.25082,
@@ -247,17 +237,27 @@
    "sl": null,
    "iso": "2026-12-11T19:30:36.980294+07:00",
    "time": "19:30 11/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell sóng 4",
+   "state": "🟡2",
+   "price": 3724.82246,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-11T21:35:28.101855+07:00",
+   "time": "21:35 11/12"
   }
  ],
  "last_alert": {
   "type": "A",
   "zone": "Vùng chờ Sell sóng 4",
   "state": "🟡2",
-  "price": 3728.74299,
+  "price": 3724.82246,
   "entry": null,
   "sl": null,
-  "iso": "2026-12-11T19:30:36.980294+07:00",
-  "time": "19:30 11/12"
+  "iso": "2026-12-11T21:35:28.101855+07:00",
+  "time": "21:35 11/12"
  },
  "plan_sent": "2026-12-11 06:30",
  "open": null
