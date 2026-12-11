@@ -123,17 +123,35 @@
    "sl": null,
    "iso": "2026-12-11T10:40:29.350835+07:00",
    "time": "10:40 11/12"
+  },
+  {
+   "type": "E",
+   "zone": "Cuối sóng (1) của C",
+   "state": "⚠️",
+   "price": 3642.7376,
+   "iso": "2026-12-11T11:10:35.713171+07:00",
+   "time": "11:10 11/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+   "state": "🟡0",
+   "price": 3642.7376,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-11T11:10:35.713171+07:00",
+   "time": "11:10 11/12"
   }
  ],
  "last_alert": {
   "type": "A",
   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
-  "state": "🟡2",
-  "price": 3658.37618,
+  "state": "🟡0",
+  "price": 3642.7376,
   "entry": null,
   "sl": null,
-  "iso": "2026-12-11T10:40:29.350835+07:00",
-  "time": "10:40 11/12"
+  "iso": "2026-12-11T11:10:35.713171+07:00",
+  "time": "11:10 11/12"
  },
  "plan_sent": "2026-12-11 06:30",
  "open": null
