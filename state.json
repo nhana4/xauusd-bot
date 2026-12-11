@@ -179,28 +179,36 @@
    "sl": null,
    "iso": "2026-12-11T14:25:23.799947+07:00",
    "time": "14:25 11/12"
+  },
+  {
+   "type": "C",
+   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+   "state": "",
+   "price": 3699.2268,
+   "iso": "2026-12-11T15:00:38.993359+07:00",
+   "time": "15:00 11/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+   "state": "🟡3",
+   "price": 3699.2268,
+   "entry": 3656.113,
+   "sl": 3639.58915,
+   "iso": "2026-12-11T15:00:38.993359+07:00",
+   "time": "15:00 11/12"
   }
  ],
  "last_alert": {
   "type": "A",
-  "zone": "Vùng chờ Buy nhỏ nhịp hồi (ngược khung lớn)",
-  "state": "🟡0",
-  "price": 3675.73547,
-  "entry": null,
-  "sl": null,
-  "iso": "2026-12-11T14:25:23.799947+07:00",
-  "time": "14:25 11/12"
+  "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
+  "state": "🟡3",
+  "price": 3699.2268,
+  "entry": 3656.113,
+  "sl": 3639.58915,
+  "iso": "2026-12-11T15:00:38.993359+07:00",
+  "time": "15:00 11/12"
  },
  "plan_sent": "2026-12-11 06:30",
- "open": {
-  "side": "BUY",
-  "zone": "Vùng chờ Buy cuối sóng 5 (ngược khung lớn)",
-  "entry": 3654.90998,
-  "sl": 3639.58915,
-  "tp": [
-   3700,
-   3733
-  ],
-  "iso": "2026-12-11T12:05:26.533935+07:00"
- }
+ "open": null
 }
