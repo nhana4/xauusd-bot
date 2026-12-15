@@ -15,15 +15,27 @@
    "price": 3663.68212,
    "iso": "2026-12-15T06:55:32.891902+07:00",
    "time": "06:55 15/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell sóng iv",
+   "state": "🟡0",
+   "price": 3678.69545,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-15T07:25:27.107243+07:00",
+   "time": "07:25 15/12"
   }
  ],
  "last_alert": {
-  "type": "C",
-  "zone": "Vùng chờ Sell sóng 4",
-  "state": "",
-  "price": 3663.68212,
-  "iso": "2026-12-15T06:55:32.891902+07:00",
-  "time": "06:55 15/12"
+  "type": "A",
+  "zone": "Vùng chờ Sell sóng iv",
+  "state": "🟡0",
+  "price": 3678.69545,
+  "entry": null,
+  "sl": null,
+  "iso": "2026-12-15T07:25:27.107243+07:00",
+  "time": "07:25 15/12"
  },
  "plan_sent": "2026-12-15 06:30",
  "open": null
