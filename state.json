@@ -1,14 +1,6 @@
 {
  "history": [
   {
-   "type": "P",
-   "zone": "plan",
-   "state": "",
-   "price": 0,
-   "iso": "2026-12-14T21:05:32.468921+07:00",
-   "time": "21:05 14/12"
-  },
-  {
    "type": "C",
    "zone": "Vùng chờ Sell sóng 4",
    "state": "",
@@ -115,17 +107,27 @@
    "sl": null,
    "iso": "2026-12-15T20:35:24.579571+07:00",
    "time": "20:35 15/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell sóng iv",
+   "state": "🟡0",
+   "price": 3685.47545,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-15T22:35:26.026145+07:00",
+   "time": "22:35 15/12"
   }
  ],
  "last_alert": {
   "type": "A",
   "zone": "Vùng chờ Sell sóng iv",
   "state": "🟡0",
-  "price": 3701.08044,
+  "price": 3685.47545,
   "entry": null,
   "sl": null,
-  "iso": "2026-12-15T20:35:24.579571+07:00",
-  "time": "20:35 15/12"
+  "iso": "2026-12-15T22:35:26.026145+07:00",
+  "time": "22:35 15/12"
  },
  "plan_sent": "2026-12-15 06:30",
  "open": null
