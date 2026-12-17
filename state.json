@@ -1,30 +1,6 @@
 {
  "history": [
   {
-   "type": "E",
-   "zone": "Đích sóng 5 kéo dài / (3)",
-   "state": "⚠️",
-   "price": 3637.87066,
-   "iso": "2026-12-16T20:15:37.867825+07:00",
-   "time": "20:15 16/12"
-  },
-  {
-   "type": "B",
-   "zone": "3681",
-   "state": "❌",
-   "price": 3639.5909,
-   "iso": "2026-12-16T21:15:30.838181+07:00",
-   "time": "21:15 16/12"
-  },
-  {
-   "type": "E",
-   "zone": "Đích sóng 5 kéo dài / (3)",
-   "state": "⚠️",
-   "price": 3631.33259,
-   "iso": "2026-12-16T22:20:29.461633+07:00",
-   "time": "22:20 16/12"
-  },
-  {
    "type": "A",
    "zone": "Vùng chờ Buy sóng c của (2) (ngược khung tuần)",
    "state": "🟢3",
@@ -49,15 +25,27 @@
    "price": 3696.15031,
    "iso": "2026-12-17T20:10:30.785712+07:00",
    "time": "20:10 17/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
+   "state": "🟡0",
+   "price": 3691.83628,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-18T06:55:39.721138+07:00",
+   "time": "06:55 18/12"
   }
  ],
  "last_alert": {
-  "type": "E",
-  "zone": "(2) nông ở 38.2%",
-  "state": "⚠️",
-  "price": 3696.15031,
-  "iso": "2026-12-17T20:10:30.785712+07:00",
-  "time": "20:10 17/12"
+  "type": "A",
+  "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
+  "state": "🟡0",
+  "price": 3691.83628,
+  "entry": null,
+  "sl": null,
+  "iso": "2026-12-18T06:55:39.721138+07:00",
+  "time": "06:55 18/12"
  },
  "plan_sent": "2026-12-17 06:30",
  "open": null
