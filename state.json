@@ -93,15 +93,27 @@
    "price": 3678.4436,
    "iso": "2026-12-18T09:45:40.260815+07:00",
    "time": "09:45 18/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
+   "state": "🟡2",
+   "price": 3672.32426,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-18T13:05:52.544491+07:00",
+   "time": "13:05 18/12"
   }
  ],
  "last_alert": {
-  "type": "B",
-  "zone": "3682",
-  "state": "❌",
-  "price": 3678.4436,
-  "iso": "2026-12-18T09:45:40.260815+07:00",
-  "time": "09:45 18/12"
+  "type": "A",
+  "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
+  "state": "🟡2",
+  "price": 3672.32426,
+  "entry": null,
+  "sl": null,
+  "iso": "2026-12-18T13:05:52.544491+07:00",
+  "time": "13:05 18/12"
  },
  "plan_sent": "2026-12-18 06:30",
  "open": null
