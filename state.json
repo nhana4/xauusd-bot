@@ -45,17 +45,27 @@
    "sl": null,
    "iso": "2026-12-18T07:15:32.161298+07:00",
    "time": "07:15 18/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Buy Y kéo dài (ngược khung tuần)",
+   "state": "🟡0",
+   "price": 3686.55969,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-18T07:30:56.789893+07:00",
+   "time": "07:30 18/12"
   }
  ],
  "last_alert": {
   "type": "A",
   "zone": "Vùng chờ Buy Y kéo dài (ngược khung tuần)",
-  "state": "🟡2",
-  "price": 3688.49986,
+  "state": "🟡0",
+  "price": 3686.55969,
   "entry": null,
   "sl": null,
-  "iso": "2026-12-18T07:15:32.161298+07:00",
-  "time": "07:15 18/12"
+  "iso": "2026-12-18T07:30:56.789893+07:00",
+  "time": "07:30 18/12"
  },
  "plan_sent": "2026-12-18 06:30",
  "open": null
