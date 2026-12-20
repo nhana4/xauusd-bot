@@ -1,141 +1,21 @@
 {
  "history": [
   {
-   "type": "A",
-   "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
-   "state": "🟡0",
-   "price": 3691.83628,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T06:55:39.721138+07:00",
-   "time": "06:55 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Buy Y kéo dài (ngược khung tuần)",
-   "state": "🟡2",
-   "price": 3688.49986,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T07:15:32.161298+07:00",
-   "time": "07:15 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Buy Y kéo dài (ngược khung tuần)",
-   "state": "🟡0",
-   "price": 3686.55969,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T07:30:56.789893+07:00",
-   "time": "07:30 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Buy Y kéo dài (ngược khung tuần)",
-   "state": "🟡1",
-   "price": 3689.8743,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T07:40:30.292982+07:00",
-   "time": "07:40 18/12"
-  },
-  {
-   "type": "E",
-   "zone": "Đỉnh Y / 38.2% của (1)",
-   "state": "⚠️",
-   "price": 3699.53126,
-   "iso": "2026-12-18T08:00:50.084639+07:00",
-   "time": "08:00 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
-   "state": "🟡1",
-   "price": 3697.73863,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T08:15:47.777998+07:00",
-   "time": "08:15 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
-   "state": "🟡0",
-   "price": 3704.52949,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T09:00:50.879530+07:00",
-   "time": "09:00 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Buy Y kéo dài (ngược khung tuần)",
-   "state": "🟡0",
-   "price": 3683.38263,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T09:35:48.868787+07:00",
-   "time": "09:35 18/12"
-  },
-  {
-   "type": "B",
-   "zone": "3682",
-   "state": "❌",
-   "price": 3678.4436,
-   "iso": "2026-12-18T09:45:40.260815+07:00",
-   "time": "09:45 18/12"
-  },
-  {
-   "type": "A",
-   "zone": "Vùng chờ Sell test lại (cùng chiều tuần)",
-   "state": "🟡2",
-   "price": 3672.32426,
-   "entry": null,
-   "sl": null,
-   "iso": "2026-12-18T13:05:52.544491+07:00",
-   "time": "13:05 18/12"
-  },
-  {
-   "type": "E",
-   "zone": "Đáy X / đáy b",
-   "state": "⚠️",
-   "price": 3666.56962,
-   "iso": "2026-12-18T15:50:33.938586+07:00",
-   "time": "15:50 18/12"
-  },
-  {
-   "type": "E",
-   "zone": "Đáy X / đáy b",
-   "state": "⚠️",
-   "price": 3651.9174,
-   "iso": "2026-12-18T18:01:00.458332+07:00",
-   "time": "18:01 18/12"
-  },
-  {
-   "type": "E",
-   "zone": "Đáy X / đáy b",
-   "state": "⚠️",
-   "price": 3659.37574,
-   "iso": "2026-12-18T20:05:30.325551+07:00",
-   "time": "20:05 18/12"
-  },
-  {
-   "type": "B",
-   "zone": "3682",
-   "state": "❌",
-   "price": 3633.79346,
-   "iso": "2026-12-18T21:45:46.385697+07:00",
-   "time": "21:45 18/12"
+   "type": "P",
+   "zone": "plan",
+   "state": "",
+   "price": 0,
+   "iso": "2026-12-21T06:45:34.617312+07:00",
+   "time": "06:45 21/12"
   }
  ],
  "last_alert": {
-  "type": "B",
-  "zone": "3682",
-  "state": "❌",
-  "price": 3633.79346,
-  "iso": "2026-12-18T21:45:46.385697+07:00",
-  "time": "21:45 18/12"
+  "type": "P",
+  "zone": "plan",
+  "state": "",
+  "price": 0,
+  "iso": "2026-12-21T06:45:34.617312+07:00",
+  "time": "06:45 21/12"
  },
  "plan_sent": "2026-12-18 06:30",
  "open": null
