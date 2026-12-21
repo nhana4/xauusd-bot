@@ -167,18 +167,38 @@
    "sl": null,
    "iso": "2026-12-21T19:00:58.956674+07:00",
    "time": "19:00 21/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell cuối nhịp hồi trong sóng iii (cùng chiều tuần)",
+   "state": "🟢3",
+   "price": 3638.77853,
+   "entry": 3638.77853,
+   "sl": 3654.96477,
+   "iso": "2026-12-21T19:05:30.051566+07:00",
+   "time": "19:05 21/12"
   }
  ],
  "last_alert": {
   "type": "A",
   "zone": "Vùng chờ Sell cuối nhịp hồi trong sóng iii (cùng chiều tuần)",
-  "state": "🟡2",
-  "price": 3643.04698,
-  "entry": null,
-  "sl": null,
-  "iso": "2026-12-21T19:00:58.956674+07:00",
-  "time": "19:00 21/12"
+  "state": "🟢3",
+  "price": 3638.77853,
+  "entry": 3638.77853,
+  "sl": 3654.96477,
+  "iso": "2026-12-21T19:05:30.051566+07:00",
+  "time": "19:05 21/12"
  },
  "plan_sent": "2026-12-21 18:30",
- "open": null
+ "open": {
+  "side": "SELL",
+  "zone": "Vùng chờ Sell cuối nhịp hồi trong sóng iii (cùng chiều tuần)",
+  "entry": 3638.77853,
+  "sl": 3654.96477,
+  "tp": [
+   3628,
+   3614
+  ],
+  "iso": "2026-12-21T19:05:30.051566+07:00"
+ }
 }
