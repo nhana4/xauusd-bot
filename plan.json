@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-21 12:27",
- "meta": "OANDA:XAUUSD · dữ liệu Twelve Data · cập nhật 21/12/2026, 12:27 giờ VN · theo lý thuyết kênh VN ELLIOTT",
+ "updated": "2026-12-21 18:30",
+ "meta": "OANDA:XAUUSD · dữ liệu Twelve Data · cập nhật 21/12/2026, 18:30 giờ VN · theo lý thuyết kênh VN ELLIOTT",
  "stats": [
   {
    "label": "Giá hiện tại",
-   "value": "3661.6"
+   "value": "3644.3"
   },
   {
-   "label": "Đỉnh mới (cuối sóng 2)",
-   "value": "3687.9",
+   "label": "Đáy mới",
+   "value": "3640.9",
    "cls": "g"
   },
   {
    "label": "Vô hiệu Sell (vượt)",
-   "value": "3687.9",
+   "value": "3670.1",
    "cls": "r"
   },
   {
-   "label": "Vùng chờ Sell (cuối sóng ii)",
-   "value": "3665–3671",
+   "label": "Vùng chờ Sell (nhịp hồi)",
+   "value": "3652–3659",
    "cls": "s"
   }
  ],
- "sum": "Sóng 2 đã chạm vùng chờ sáng nay, dừng ở <b>3687.9</b> rồi giảm 5 sóng nhỏ về <b>3643.7</b>, thủng đáy b 3646.2: <b>sóng 3 giảm nhiều khả năng đã bắt đầu</b>, nhưng MACD H1 chưa cắt xuống nên chưa chắc chắn. <b>Kế hoạch 5m: Sell</b>, vùng chờ <b>3665–3671</b> (vừa chạm 3670.1), chỉ vào khi 5m có 5 sóng giảm thủng <b>3652.5</b>, hồi tạo đỉnh thấp hơn rồi giảm tiếp. <b>Vùng cuối sóng cần cảnh giác: 3610–3628</b> (chốt Sell, không Sell đuổi). Hôm nay không có tin lớn của Mỹ; PCE + GDP lúc 20:30 thứ Tư 23/12.",
+ "sum": "Sóng ii xong ở <b>3670.1</b>, giá thủng đáy i 3643.7 và MACD H1 đã cắt xuống: <b>sóng iii của 3 giảm nhiều khả năng đang chạy</b>, nhưng nhịp giảm chồng lấn, lực còn yếu. <b>Kế hoạch 5m: Sell</b>, chờ hồi lên <b>3652–3659</b>, chỉ vào khi 5m có 5 sóng giảm thủng đáy b <b>3641.6</b>, hồi tạo đỉnh thấp hơn rồi giảm tiếp. <b>Vùng cuối sóng cần cảnh giác: 3610–3628</b> (chốt Sell, không Sell đuổi). Hôm nay không có tin lớn của Mỹ; PCE + GDP lúc 20:30 thứ Tư 23/12.",
  "cur": "5m",
  "TF": {
   "1D": {
    "t": "Tuần giảm · B 3854.6 · C: (1) 3613.9 · (2) 3719.9 · (3) đang chạy",
-   "d": "MACD tuần dưới tín hiệu: sóng lớn giảm. MACD ngày vẫn trên tín hiệu nhưng histogram co lại (9.0 → 4.3); cắt xuống mới xác nhận (3).",
+   "d": "MACD tuần dưới tín hiệu: sóng lớn giảm. MACD ngày vẫn trên tín hiệu nhưng khoảng cách co lại (còn 3.4); cắt xuống mới xác nhận (3).",
    "z": [
     [
      3610,
@@ -66,13 +66,14 @@
   },
   "4H": {
    "t": "C: (1) 3613.9 · (2) 3719.9 · (3) đang chạy",
-   "d": "MACD H4 dưới 0 và đang dính đường tín hiệu: lực giảm chưa mạnh. Thủng 3613.9 (đáy (1)) mới là xác nhận chắc chắn của (3).",
+   "d": "MACD H4 dưới tín hiệu, dưới 0 và khoảng cách nới dần: ủng hộ (3) giảm. Thủng 3613.9 (đáy (1)) mới là xác nhận chắc chắn.",
    "z": [
     [
      3610,
      3628,
      "Chốt Sell",
-     "b"
+     "b",
+     "r"
     ]
    ],
    "k": [
@@ -98,20 +99,21 @@
    ]
   },
   "1H": {
-   "t": "(3): sóng 1 3628.5 · sóng 2 3687.9 · sóng 3 bắt đầu?",
-   "d": "Sóng 2 hồi 65% sóng 1, không nến H1 nào đóng trên 3690. MACD H1 còn trên tín hiệu, dưới 0: chờ cắt xuống để xác nhận sóng 3.",
+   "t": "(3): sóng 1 3628.5 · sóng 2 3687.9 · sóng 3 đang chạy?",
+   "d": "MACD H1 đã cắt xuống, dưới 0: ủng hộ sóng 3. Thủng 3628.5 (đáy sóng 1) mới xác nhận hẳn.",
    "z": [
     [
-     3665,
-     3671,
+     3652,
+     3659,
      "Vùng chờ Sell",
-     "s"
+     "s",
+     "r"
     ]
    ],
    "k": [
     [
      3687.9,
-     "Vô hiệu Sell 3687.9",
+     "Đỉnh sóng 2 3687.9",
      "r"
     ],
     [
@@ -122,7 +124,7 @@
     ]
    ],
    "sell": 0,
-   "kl": 1,
+   "kl": 0,
    "proj": [
     3597
    ],
@@ -131,12 +133,12 @@
    ]
   },
   "15m": {
-   "t": "Sóng 2 xong: a 3663.2 · b 3646.2 · c 3687.9 → i 3643.7 · ii 3670.1?",
-   "d": "c có MACD mạnh nhất chiều tăng (8.1) và phía trước chỉ có a-b: đúng là sóng C. Nhịp i thủng đáy b, ii đang hồi.",
+   "t": "Sóng 3: i 3643.7 · ii 3670.1 · iii đang chạy?",
+   "d": "Giá đã thủng đáy i nhưng chỉ thêm 3 giá: lực yếu, chưa phải sóng iii mạnh. iii = i ở 3626.",
    "z": [
     [
-     3665,
-     3671,
+     3652,
+     3659,
      "Vùng chờ Sell",
      "s",
      "r"
@@ -151,29 +153,33 @@
    ],
    "k": [
     [
-     3687.9,
-     "Vô hiệu Sell 3687.9",
+     3670.1,
+     "Vô hiệu Sell 3670.1",
      "r"
     ],
     [
-     3643.7,
-     "Đáy i 3643.7",
+     3640.9,
+     "Đáy mới 3640.9",
      "b",
      1
     ]
    ],
    "sell": 0,
-   "kl": 1,
-   "proj": [],
-   "pl": []
+   "kl": 0,
+   "proj": [
+    3626
+   ],
+   "pl": [
+    "iii?"
+   ]
   },
   "5m": {
-   "t": "Sóng i đủ 5 sóng nhỏ về 3643.7 · ii hồi a 3660.5 · b 3652.5 · c 3670.1",
-   "d": "ii hồi 60%, c ≈ a: đủ điều kiện kết thúc. Chưa vào lệnh: MACD 5m chưa cắt xuống rõ, chờ 5 sóng giảm thủng 3652.5.",
+   "t": "Nhịp hồi từ 3640.9: a 3652.0 · b 3641.6 · c đang chạy?",
+   "d": "c = a ở 3652.7, hồi 50–61.8% ở 3655.5–3659. Chưa vào lệnh: MACD 5m còn dính đường tín hiệu, chờ c xong rồi thủng 3641.6.",
    "z": [
     [
-     3665,
-     3671,
+     3652,
+     3659,
      "Vùng chờ Sell",
      "s",
      "r"
@@ -181,20 +187,25 @@
    ],
    "k": [
     [
-     3687.9,
-     "Vô hiệu 3687.9",
+     3670.1,
+     "Vô hiệu 3670.1",
      "r"
     ],
     [
-     3652.5,
-     "Mốc phá 3652.5",
-     "b"
+     3641.6,
+     "Mốc phá 3641.6",
+     "b",
+     1
     ]
    ],
    "sell": 0,
-   "kl": 1,
-   "proj": [],
-   "pl": []
+   "kl": 0,
+   "proj": [
+    3655
+   ],
+   "pl": [
+    "c?"
+   ]
   }
  },
  "LV": [
@@ -208,34 +219,34 @@
   ],
   [
    "1H",
-   "(3): sóng 1 3628.5 · sóng 2 3687.9 · sóng 3 bắt đầu?"
+   "(3): sóng 1 3628.5 · sóng 2 3687.9 · sóng 3 đang chạy?"
   ],
   [
    "15m",
-   "sóng 3: i 3643.7 · ii 3670.1?"
+   "sóng 3: i 3643.7 · ii 3670.1 · iii đang chạy?"
   ],
   [
    "5m",
-   "ii: a 3660.5 · b 3652.5 · c 3670.1 (chờ xác nhận)"
+   "hồi trong iii: a 3652.0 · b 3641.6 · c?"
   ]
  ],
  "SC": [
   {
    "c": "var(--sell)",
-   "t": "Sell sóng iii của 3 (lệnh 5m)",
+   "t": "Sell tiếp sóng iii (lệnh 5m)",
    "s": "Cùng chiều khung tuần · kèo chính",
    "li": [
     [
      "Vùng chờ",
-     "3665–3671 (50–61.8% sóng i, c = a ở 3669)"
+     "3652–3659 (hồi 38.2–61.8% của 3670.1 → 3640.9, c = a ở 3652.7)"
     ],
     [
      "Bước 1",
-     "hồi ii đủ a-b-c (a 3660.5 · b 3652.5 · c 3670.1), dừng trong 3665–3671: tạm đạt, còn chờ xác nhận"
+     "nhịp hồi đủ a-b-c (a 3652.0 · b 3641.6 · c?), dừng trong 3652–3659"
     ],
     [
      "Bước 2",
-     "5m: 5 sóng nhỏ giảm, thủng đáy b 3652.5"
+     "5m: 5 sóng nhỏ giảm, thủng đáy b 3641.6"
     ],
     [
      "Bước 3",
@@ -243,22 +254,22 @@
     ],
     [
      "SL",
-     "trên đỉnh c vài giá (3673–3674 nếu c giữ 3670.1)"
+     "trên đỉnh c vài giá (c + 3)"
     ],
     [
      "TP",
-     "3643 → 3628. Vào quanh 3650 thì lời/lỗ chỉ khoảng 1:1, đánh nhỏ; dưới 3645 thì bỏ"
+     "3628 → 3614. Vào quanh 3641 thì TP1 lời ít hơn lỗ: đánh nhỏ; dưới 3636 thì bỏ"
     ]
    ],
    "L": [
     [
-     3668,
+     3655.5,
      "Vùng chờ Sell",
      "r"
     ],
     [
      3628,
-     "TP2 3628",
+     "TP1 3628",
      "b"
     ]
    ]
@@ -290,7 +301,7 @@
     ],
     [
      "TP",
-     "3643 (chốt hết)"
+     "3641 (chốt hết)"
     ]
    ],
    "L": [
@@ -300,8 +311,8 @@
      "b"
     ],
     [
-     3643,
-     "TP 3643",
+     3641,
+     "TP 3641",
      "b"
     ]
    ]
@@ -312,26 +323,26 @@
    "s": "Chốt lời, không đuổi lệnh",
    "li": [
     [
-     "3665–3671",
-     "cuối sóng ii: chốt Buy, không Buy đuổi"
+     "3652–3659",
+     "cuối nhịp hồi trong iii: chốt Buy, không Buy đuổi"
     ],
     [
-     "3678–3688",
-     "78.6% của i đến đỉnh sóng 2: vượt 3687.9 là sai bản đếm"
+     "3665–3671",
+     "đỉnh ii: vượt 3670.1 là iii chưa bắt đầu"
     ],
     [
      "3610–3628",
-     "đáy (1) + đáy sóng 1: chốt Sell, không Sell đuổi"
+     "đáy (1) + đáy sóng 1 + iii = i: chốt Sell, không Sell đuổi"
     ],
     [
-     "3570–3597",
-     "sóng 3 = sóng 1 (3597) + hỗ trợ tuần 3570.8: chốt Sell lớn"
+     "3570–3599",
+     "sóng 3 = sóng 1 (3597), iii = 1.618 i (3599), hỗ trợ tuần 3570.8: chốt Sell lớn"
     ]
    ],
    "L": [
     [
-     3688,
-     "3688",
+     3670.1,
+     "3670.1",
      "r"
     ],
     [
@@ -347,26 +358,26 @@
    "s": "Khi nào bỏ kịch bản",
    "li": [
     [
+     "Vượt 3670.1",
+     "ii chưa xong: bỏ Sell, chờ lại ở 3678–3688"
+    ],
+    [
      "Vượt 3687.9",
-     "sóng 2 chưa xong: bỏ Sell, dời vùng Sell lên 3700–3711"
+     "sóng 2 chưa xong: dời vùng Sell lên 3700–3711"
     ],
     [
-     "Vượt 3719.9",
-     "(3) chưa bắt đầu, (2) kéo dài lên 3726–3750"
-    ],
-    [
-     "Thủng 3643.7",
-     "ii đã xong, iii đang chạy: không Sell đuổi nếu chưa vào"
+     "Thủng 3640.9",
+     "chưa hồi đủ mà giảm tiếp: không Sell đuổi, chờ nhịp hồi mới"
     ],
     [
      "Thủng 3610",
-     "bỏ Buy: (3) chạy tiếp về 3570–3597"
+     "bỏ Buy: (3) chạy tiếp về 3570–3599"
     ]
    ],
    "L": [
     [
-     3687.9,
-     "3687.9",
+     3670.1,
+     "3670.1",
      "r"
     ],
     [
@@ -434,24 +445,6 @@
   ],
   "15m": [
    [
-    "2026-12-19 05:00:00",
-    3663.2,
-    "a",
-    1
-   ],
-   [
-    "2026-12-19 08:00:00",
-    3646.2,
-    "b",
-    0
-   ],
-   [
-    "2026-12-21 11:30:00",
-    3687.9,
-    "c",
-    1
-   ],
-   [
     "2026-12-21 14:15:00",
     3643.7,
     "i",
@@ -460,28 +453,22 @@
    [
     "2026-12-21 15:45:00",
     3670.1,
-    "ii?",
+    "ii",
     1
    ]
   ],
   "5m": [
    [
-    "2026-12-21 15:00:00",
-    3660.5,
+    "2026-12-21 20:55:00",
+    3652.0,
     "a",
     1
    ],
    [
-    "2026-12-21 15:20:00",
-    3652.5,
+    "2026-12-21 21:50:00",
+    3641.6,
     "b",
     0
-   ],
-   [
-    "2026-12-21 15:55:00",
-    3670.1,
-    "c?",
-    1
    ]
   ]
  },
@@ -489,16 +476,16 @@
   "near": 5,
   "zones": [
    {
-    "name": "Vùng chờ Sell cuối sóng ii (cùng chiều tuần)",
+    "name": "Vùng chờ Sell cuối nhịp hồi trong sóng iii (cùng chiều tuần)",
     "side": "SELL",
-    "lo": 3665,
-    "hi": 3671,
-    "sl": "trên đỉnh c vài giá (3673–3674 nếu c giữ 3670.1)",
+    "lo": 3652,
+    "hi": 3659,
+    "sl": "trên đỉnh c vài giá (c + 3)",
     "tp": [
-     3643,
-     3628
+     3628,
+     3614
     ],
-    "dieu_kien": "CHƯA vào lệnh khi giá chạm vùng. Đủ 3 bước: (1) sóng ii đủ a-b-c, dừng trong 3665–3671, không vượt 3687.9; (2) 5m có 5 sóng nhỏ giảm thủng đáy b 3652.5; (3) hồi tạo đỉnh thấp hơn, thủng lại đáy nhịp tiên phong, nến xác nhận, MACD 5m cắt xuống → Sell. Vào quanh 3650 thì lời/lỗ chỉ khoảng 1:1, đánh nhỏ; dưới 3645 thì bỏ, không đuổi."
+    "dieu_kien": "CHƯA vào lệnh khi giá chạm vùng. Đủ 3 bước: (1) nhịp hồi đủ a-b-c, dừng trong 3652–3659, không vượt 3670.1; (2) 5m có 5 sóng nhỏ giảm thủng đáy b 3641.6; (3) hồi tạo đỉnh thấp hơn, thủng lại đáy nhịp tiên phong, nến xác nhận, MACD 5m cắt xuống → Sell. Vào quanh 3641 thì TP1 lời ít hơn lỗ, đánh nhỏ; dưới 3636 thì bỏ, không đuổi."
    },
    {
     "name": "Vùng chờ Buy ở đáy cũ (ngược khung lớn)",
@@ -507,26 +494,26 @@
     "hi": 3628,
     "sl": "dưới đáy vừa tạo vài giá (thấp nhất 3608)",
     "tp": [
-     3643
+     3641
     ],
     "dieu_kien": "CHƯA vào lệnh khi giá chạm vùng. Đủ 3 bước: (1) nhịp giảm vào vùng đủ sóng và dừng, không thủng 3610; (2) 5m có 5 sóng nhỏ tăng phá đỉnh nhịp hồi gần nhất; (3) hồi tạo đáy cao hơn, vượt lại đỉnh nhịp tiên phong, nến xác nhận, MACD 5m cắt lên → Buy. Lệnh nhỏ, ngược khung lớn."
    }
   ],
   "reversal": [
    {
-    "name": "Cuối sóng ii (50–61.8%, c = a)",
-    "lo": 3665,
-    "hi": 3671,
+    "name": "Cuối nhịp hồi trong iii (38.2–61.8%, c = a)",
+    "lo": 3652,
+    "hi": 3659,
     "canh_bao": "Chốt Buy, không Buy đuổi; chờ 3 bước để Sell."
    },
    {
-    "name": "78.6% của i đến đỉnh sóng 2",
-    "lo": 3678,
-    "hi": 3688,
-    "canh_bao": "Vượt 3687.9 là sai bản đếm: bỏ Sell."
+    "name": "Vùng đỉnh ii",
+    "lo": 3665,
+    "hi": 3671,
+    "canh_bao": "Vượt 3670.1 là iii chưa bắt đầu: bỏ Sell."
    },
    {
-    "name": "Đáy (1) + đáy sóng 1",
+    "name": "Đáy (1) + đáy sóng 1 + iii = i",
     "lo": 3610,
     "hi": 3628,
     "canh_bao": "Chốt Sell, không Sell đuổi; thủng 3613.9 thì (3) chạy tiếp."
@@ -534,33 +521,33 @@
    {
     "name": "Sóng 3 = sóng 1 + hỗ trợ tuần",
     "lo": 3570,
-    "hi": 3597,
+    "hi": 3599,
     "canh_bao": "Chốt Sell lớn, chờ nhịp hồi."
    }
   ],
   "invalid": [
    {
+    "level": 3670.1,
+    "dir": "above",
+    "y_nghia": "Vượt 3670.1: ii chưa xong, bỏ Sell, chờ lại ở 3678–3688."
+   },
+   {
     "level": 3687.9,
     "dir": "above",
-    "y_nghia": "Vượt 3687.9: sóng 2 chưa xong, bỏ Sell, dời vùng Sell lên 3700–3711."
+    "y_nghia": "Vượt 3687.9: sóng 2 chưa xong, dời vùng Sell lên 3700–3711."
    },
    {
-    "level": 3719.9,
-    "dir": "above",
-    "y_nghia": "Vượt 3719.9: (3) chưa bắt đầu, (2) kéo dài lên 3726–3750."
-   },
-   {
-    "level": 3643.7,
+    "level": 3640.9,
     "dir": "below",
-    "y_nghia": "Thủng 3643.7: ii đã xong, iii đang chạy; không Sell đuổi nếu chưa vào."
+    "y_nghia": "Thủng 3640.9: iii giảm tiếp khi chưa hồi đủ; không Sell đuổi, chờ nhịp hồi mới."
    },
    {
     "level": 3610,
     "dir": "below",
-    "y_nghia": "Thủng 3610: bỏ Buy ở đáy cũ, (3) chạy tiếp về 3570–3597."
+    "y_nghia": "Thủng 3610: bỏ Buy ở đáy cũ, (3) chạy tiếp về 3570–3599."
    }
   ]
  },
- "count": "W giảm (MACD tuần -188.6 < tín hiệu -153.9); D: A 4149 → 3427, B 3854.6, C: (1) 3613.9, (2) 3719.9, (3) đang chạy, sóng 1 = 3628.5 (giữ bản đếm cũ, chưa mức vô hiệu nào của Sell bị chạm). Cập nhật: sóng 2 zigzag xong ở 3687.9 (a 3663.2 · b 3646.2 · c = 1.2a, hồi 65%, MACD 15m 8.1 mạnh nhất chiều tăng = C, không nến H1 nào đóng trên 3690); giá thủng 3646.2 nên bỏ kịch bản Buy cũ. Sóng 3: i = 5 sóng 5m 3668.4 · 3678.9 · 3645.2 · 3652.4 · 3643.7 (sóng 4 không vào vùng sóng 1), ii = a 3660.5 · b 3652.5 · c 3670.1 (hồi 60%, c = 1.05a), chưa xác nhận vì MACD H1 còn trên tín hiệu.",
+ "count": "W giảm (MACD tuần -189.8 < tín hiệu -154.2); D: A 4149 → 3427, B 3854.6, C: (1) 3613.9, (2) 3719.9, (3) đang chạy, sóng 1 = 3628.5, sóng 2 = 3687.9 (giữ bản đếm cũ). Cập nhật: giá thủng 3643.7 nên ii xong ở 3670.1, iii đang chạy, có MACD H1 vừa cắt xuống (-4.8 < -3.6) và H4 vẫn dưới tín hiệu (-12.3 < -11.2) ủng hộ; MACD ngày vẫn trên tín hiệu (-37.3 > -40.7). Điểm chưa chắc: từ 3670.1 xuống 3640.9 các nhịp 5m chồng lấn (3653.6 · 3660.3 · 3647.6 · 3654.5 · 3640.9), không đếm được 5 sóng đẩy sạch, nên có thể chỉ là 1-2 lồng nhau hoặc nhịp giảm 3 sóng từ 3687.9; vượt 3670.1 thì đếm lại. Nhịp hồi 5m: a 3652.0 · b 3641.6 · c?",
  "last_alert": {}
 }
