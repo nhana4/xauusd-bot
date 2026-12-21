@@ -43,15 +43,27 @@
    "price": 3675.43218,
    "iso": "2026-12-21T08:55:47.241128+07:00",
    "time": "08:55 21/12"
+  },
+  {
+   "type": "A",
+   "zone": "Vùng chờ Sell cuối sóng 2 (cùng chiều tuần)",
+   "state": "🟡2",
+   "price": 3666.45647,
+   "entry": null,
+   "sl": null,
+   "iso": "2026-12-21T09:05:29.633227+07:00",
+   "time": "09:05 21/12"
   }
  ],
  "last_alert": {
-  "type": "E",
-  "zone": "Cuối sóng 2 (50–61.8%, c = a)",
-  "state": "⚠️",
-  "price": 3675.43218,
-  "iso": "2026-12-21T08:55:47.241128+07:00",
-  "time": "08:55 21/12"
+  "type": "A",
+  "zone": "Vùng chờ Sell cuối sóng 2 (cùng chiều tuần)",
+  "state": "🟡2",
+  "price": 3666.45647,
+  "entry": null,
+  "sl": null,
+  "iso": "2026-12-21T09:05:29.633227+07:00",
+  "time": "09:05 21/12"
  },
  "plan_sent": "2026-12-21 06:30",
  "open": null
