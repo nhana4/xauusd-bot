@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-25 12:30",
- "meta": "OANDA:XAUUSD · dữ liệu Twelve Data · cập nhật 25/12/2026, 12:30 giờ VN · theo lý thuyết kênh VN ELLIOTT",
+ "updated": "2026-12-25 18:30",
+ "meta": "OANDA:XAUUSD · dữ liệu Twelve Data · cập nhật 25/12/2026, 18:30 giờ VN · theo lý thuyết kênh VN ELLIOTT",
  "stats": [
   {
    "label": "Giá hiện tại",
-   "value": "3639.7"
+   "value": "3640.0"
   },
   {
    "label": "Đáy mới (cuối i?)",
@@ -22,7 +22,7 @@
    "cls": "s"
   }
  ],
- "sum": "Giữ bản đếm: <b>(4) xong ở 3663.2</b>, <b>(5) của chéo kết thúc đang chạy</b>; nhịp i 3663.2 → 3627.8, sóng hồi ii chưa vượt 3641.3, giá đi ngang 3635–3640 suốt buổi sáng. <b>Kế hoạch 5m: Sell</b> chỉ khi ii đủ a-b-c và dừng trong <b>3641–3650</b>, 5m có nhịp giảm 5 sóng nhỏ phá đáy b, hồi đỉnh thấp hơn rồi đóng nến dưới đáy tiên phong, MACD 5m cắt xuống; SL ≤3653, TP 3628 → 3610. <b>Cảnh giác cuối sóng: 3530–3560</b> (cuối (5) / cuối C ngày: chốt Sell, không Sell đuổi); vượt 3663.2 thì bỏ Sell. Hôm nay Giáng sinh: Mỹ nghỉ, không có tin; thanh khoản rất mỏng (nến 5m chỉ dao động vài giá), nên đứng ngoài.",
+ "sum": "Giữ bản đếm: <b>(4) xong ở 3663.2</b>, <b>(5) của chéo kết thúc đang chạy</b>; i 3663.2 → 3627.8, sóng hồi ii vẫn chưa vượt 3641.3, giá đứng yên 3638–3640 cả chiều (nghỉ Giáng sinh). <b>Kế hoạch 5m: Sell</b> chỉ khi ii đủ a-b-c và dừng trong <b>3641–3650</b>, 5m có nhịp giảm 5 sóng nhỏ phá đáy b, hồi đỉnh thấp hơn rồi đóng nến dưới đáy tiên phong, MACD 5m cắt xuống; SL ≤3653, TP 3628 → 3610. <b>Cảnh giác cuối sóng: 3530–3560</b> (cuối (5) / cuối C ngày: chốt Sell, không Sell đuổi); vượt 3663.2 thì bỏ Sell. Mỹ nghỉ lễ, không có tin lớn; thanh khoản rất mỏng, nên đứng ngoài tới khi thị trường chạy lại.",
  "cur": "15m",
  "TF": {
   "1D": {
@@ -103,7 +103,7 @@
   },
   "1H": {
    "t": "(4) flat: a 3620.7 · b 3568.8 · c 3663.2 · sau đó giảm i? về 3627.8",
-   "d": "MACD 1H 3.4 dưới tín hiệu 4.8: (4) xong vẫn đứng. Sóng hồi ii chậm, chưa vượt 3641.3.",
+   "d": "MACD 1H 2.8 dưới tín hiệu 3.6: (4) xong vẫn đứng. Sóng hồi ii chậm, chưa vượt 3641.3.",
    "z": [
     [
      3641,
@@ -181,8 +181,8 @@
    ]
   },
   "5m": {
-   "t": "i của (5): a 3630.7 · b 3649.1 · c 3627.8 · ii đang hồi chậm, đi ngang 3635–3640",
-   "d": "MACD 5m 0.7 trên tín hiệu 0.3 nhưng biên độ rất nhỏ (thị trường nghỉ lễ). CHƯA Sell: chờ ii vào 3641–3650 đủ a-b-c, rồi đủ 3 bước tín hiệu. Nến 5m nghỉ lễ gần như phẳng nên biểu đồ 5m ít nến; xem khung 15m.",
+   "t": "i của (5): a 3630.7 · b 3649.1 · c 3627.8 · ii đang hồi, đứng yên 3638–3640",
+   "d": "MACD 5m gần 0 (nến nghỉ lễ gần như phẳng, nên biểu đồ 5m ít nến; xem khung 15m). CHƯA Sell: chờ ii vào 3641–3650 đủ a-b-c, rồi đủ 3 bước tín hiệu.",
    "z": [
     [
      3641,
@@ -236,7 +236,7 @@
   ],
   [
    "5m",
-   "i: a 3630.7 · b 3649.1 · c 3627.8 · ii đang hồi (đi ngang)"
+   "i: a 3630.7 · b 3649.1 · c 3627.8 · ii đang hồi (đứng yên)"
   ]
  ],
  "SC": [
@@ -533,6 +533,6 @@
    }
   ]
  },
- "count": "W giảm (MACD tuần -190.5 < tín hiệu -154.3); D: A 4149 → 3427 (MACD -141.5 mạnh nhất), B 3854.6, C chéo kết thúc; MACD ngày -51.3 trên -53.2. GIỮ bản đếm: (1) 3613.9 · (2) 3719.9 · (3) 3567.6 (MACD H4 -22.9 mạnh nhất chiều giảm) · (4) flat a 3620.7 · b 3568.8 · c 3663.2 — đã xác nhận xong: giá thủng đáy 4 của c rồi xuống 3627.8, MACD 1H cắt xuống (3.6 < 5.5). (5) bắt đầu: i 3663.2 → 3627.8 dạng a 3630.7 · b 3649.1 · c 3627.8 (phân kỳ 5m -2.1 → -1.6), ii đang hồi, chưa vượt 3641.3 (12:30 giá 3639.7, đi ngang do nghỉ Giáng sinh). Kèo Sell 3643 hôm qua đã kích hoạt và chạm TP1.",
+ "count": "W giảm (MACD tuần -190.2 < tín hiệu -154.2); D: A 4149 → 3427 (MACD -141.5 mạnh nhất), B 3854.6, C chéo kết thúc; MACD ngày -51.3 trên -53.2. GIỮ bản đếm (không vi phạm quy tắc, chưa chạm mức vô hiệu): (1) 3613.9 · (2) 3719.9 · (3) 3567.6 (MACD H4 -22.9 mạnh nhất chiều giảm) · (4) flat a 3620.7 · b 3568.8 · c 3663.2; MACD 1H 2.8 < 3.6 vẫn dưới tín hiệu. (5): i 3663.2 → 3627.8 (a 3630.7 · b 3649.1 · c 3627.8), ii đang hồi chưa vượt 3641.3; 18:30 giá 3640.0, gần như không chạy từ trưa do nghỉ Giáng sinh.",
  "last_alert": {}
 }
